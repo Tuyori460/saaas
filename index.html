@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, Ксюша!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:'Montserrat',sans-serif;
+    background:linear-gradient(-45deg,#ff8ac6,#ffb3d9,#ffd8ec,#fff0f8);
+    background-size:400% 400%;
+    animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.container{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transform:scale(.9);
+    transition:1.5s;
+    pointer-events:none;
+}
+
+.slide.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+.card{
+    width:min(90%,1100px);
+    display:flex;
+    gap:50px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.photo{
+    width:360px;
+    height:500px;
+    border-radius:30px;
+    object-fit:cover;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    animation:photoShow 1.8s ease;
+}
+
+@keyframes photoShow{
+    from{
+        opacity:0;
+        transform:translateY(80px) rotate(-8deg) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) rotate(0) scale(1);
+    }
+}
+
+.text{
+    max-width:500px;
+    color:white;
+    text-shadow:0 4px 15px rgba(0,0,0,.25);
+    animation:textShow 1.5s ease;
+}
+
+.text h1{
+    font-family:'Marck Script',cursive;
+    font-size:72px;
+    margin-bottom:20px;
+}
+
+.text p{
+    font-size:26px;
+    line-height:1.5;
+}
+
+@keyframes textShow{
+    from{
+        opacity:0;
+        transform:translateX(100px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.hearts{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:22px;
+    opacity:.8;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) scale(.5);
+    }
+    to{
+        transform:translateY(-20vh) scale(1.5);
+    }
+}
+
+@media(max-width:900px){
+    .photo{
+        width:280px;
+        height:380px;
+    }
+
+    .text h1{
+        font-size:54px;
+    }
+
+    .text p{
+        font-size:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <div class="slide active">
+    <div class="card">
+        <img src="img/Снимок экрана 2026-06-10 023715.png" class="photo">
+        <div class="text">
+            <h1>Ребята</h1>
+            <p>
+                Идите нахуй, родные
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="card">
+        <img src="img/image2.jpg" class="photo">
+        <div class="text">
+            <h1>Родные</h1>
+            <p>
+                Вы пиздец
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="card">
+        <img src="img/image3.jpg" class="photo">
+        <div class="text">
+            <h1>Идите нахуй</h1>
+            <p>
+                Долбаебы
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="card">
+        <img src="img/Снимок экрана 2026-06-10 023856.png" class="photo">
+        <div class="text">
+            <h1>Приятного аппетита</h1>
+            <p>
+                Пидоры
+            </p>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+}, 6000);
+
+const hearts = document.querySelector('.hearts');
+
+for(let i=0;i<35;i++){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random()*100 + '%';
+    heart.style.animationDuration = (7 + Math.random()*8) + 's';
+    heart.style.animationDelay = Math.random()*5 + 's';
+    heart.style.fontSize = (15 + Math.random()*25) + 'px';
+    hearts.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
